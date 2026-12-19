@@ -31,12 +31,7 @@ function getChristmasCountdown(now = new Date()): string {
 
 
 (async () =>  {
-    app.use(async ({ body, next }) => {
-        app.logger.info(`incoming: ${JSON.stringify(body).slice(0, 200)}`);
-        await next();
-    });
-
-
+    
 
     app.event('member_joined_channel', async ({ event, say }) => {
         if (event.channel === process.env.CHANNEL_ID) {
