@@ -39,7 +39,14 @@ function getChristmasCountdown(now = new Date()): string {
         }  
     });
 
-    
+
+    app.command("/snake-countdown", async ({ ack, respond }) => {
+        await ack();
+        await respond({
+            response_type: "ephemeral",
+            text: getChristmasCountdown(),
+        });
+    });
 
     app.command("/snake-hiss", async ({ ack, respond }) => {
         await ack();
