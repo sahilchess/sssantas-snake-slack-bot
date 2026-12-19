@@ -26,7 +26,18 @@ function getChristmasCountdown(now = new Date()): string {
     return `${days} days, ${hours} hours, ${minutes} minutes, and ${seconds} seconds until Christmas (UTC)!`;
 }
 
+
+
+
+
 (async () =>  {
+    app.use(async ({ body, next }) => {
+        app.logger.info(`incoming: ${JSON.stringify(body).slice(0, 200)}`);
+        await next();
+    });
+
+
+
     app.event('member_joined_channel', async ({ event, say }) => {
         if (event.channel === process.env.CHANNEL_ID) {
             await say(`Welcome to the channel, <@${event.user}>!`);
@@ -52,11 +63,12 @@ function getChristmasCountdown(now = new Date()): string {
         await ack();
         await respond({
             response_type: "ephemeral",
-            text: "Sssssssssssss! 🐍",
+            text: "Sssssssssssss! 🐍",  
         });
     });
 
-    await app.start(process.env.PORT || 3000);
+    // sister told me the Number() was imporant bc those are strings and we need numbers for the port 
+    await app.start(Number(process.env.PORT) || 3000);
 
     app.logger.info('Your Slack bot is running!')
 })();
